@@ -51,12 +51,18 @@ export const edition2027 = {
   orgRoles: [
     // Add an organization only once it has agreed to be named. `footer` also lists it in the site footer.
     { orgId: "uf-national-security-club", roleLabel: "Organized by", footer: true },
-    { orgId: "engineering-innovation-institute", roleLabel: "Partners", footer: true },
-    { orgId: "uf-ieee", roleLabel: "Partners", footer: true },
     // "Already on board" in the 2027 Sponsorship Prospectus (Dec 2026).
     { orgId: "ieee-university-partner-program", roleLabel: "Partners" },
     { orgId: "nspe", roleLabel: "Partners" },
     { orgId: "common-mission-project", roleLabel: "Partners" },
+    // Approved for listing by the organizers, Dec 6, 2026.
+    { orgId: "engineering-innovation-institute", roleLabel: "University of Florida partners", footer: true },
+    { orgId: "uf-engineering", roleLabel: "University of Florida partners" },
+    { orgId: "uf-research", roleLabel: "University of Florida partners" },
+    { orgId: "fins", roleLabel: "University of Florida partners" },
+    { orgId: "uf-arns", roleLabel: "University of Florida partners" },
+    { orgId: "uf-government-relations", roleLabel: "University of Florida partners" },
+    { orgId: "uf-ieee", roleLabel: "University of Florida partners", footer: true },
     // Student groups at these universities take part; this is not an endorsement by the universities.
     { orgId: "ucf", roleLabel: "Florida National Security Student Coalition" },
     { orgId: "fsu", roleLabel: "Florida National Security Student Coalition" },

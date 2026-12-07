@@ -124,7 +124,7 @@ export const teamGroups: { group: PersonGroup; tone: "ink" | "paper"; title: str
     group: "team",
     tone: "ink",
     title: "Planning team",
-    lede: "The University of Florida students leading the summit, from speakers and partnerships to events and logistics.",
+    lede: "The University of Florida students leading the summit.",
   },
   {
     group: "advisor",

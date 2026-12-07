@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 /**
  * Organizations grouped by their per-edition role label (data-driven; no
  * relationship wording is hard-coded). Only confirmed roles render publicly.
+ * A group of more than five takes the full width.
  * Logos appear automatically once `logo` is set in content/organizations.ts.
  */
 export function OrgGroups({ tone = "paper" }: { tone?: "paper" | "ink" }) {
@@ -15,7 +16,7 @@ export function OrgGroups({ tone = "paper" }: { tone?: "paper" | "ink" }) {
   return (
     <div className="grid gap-10 md:grid-cols-2">
       {groups.map((group) => (
-        <div key={group.roleLabel} className={cn("border-t pt-5", line)}>
+        <div key={group.roleLabel} className={cn("border-t pt-5", line, group.organizations.length > 5 && "md:col-span-2")}>
           <p className={cn("type-label", muted)}>{group.roleLabel}</p>
           <ul className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-6">
             {group.organizations.map((org) => (
