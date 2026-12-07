@@ -16,7 +16,7 @@ export const edition2027 = {
   admission: {
     label: "Free and open to all",
     detail: "The summit is free to attend and open to everyone.",
-    registrationOpens: "2027-01-11",
+    // Add `registrationOpens: "YYYY-MM-DD"` to announce the date registration opens.
   },
 
   // Day-by-day outline from the planning overview and sponsorship tiers (Nov 2026).

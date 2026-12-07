@@ -31,7 +31,7 @@ export function EventFacts({ tone = "paper", className }: { tone?: "paper" | "in
   const muted = tone === "ink" ? "text-bone/70" : "text-graphite/70";
 
   return (
-    <dl className={cn("grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4", className)}>
+    <dl className={cn("grid gap-x-8 gap-y-8", facts.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4", className)}>
       {facts.map((fact) => (
         <div key={fact.term} className={cn("border-t pt-4", line)}>
           <dt className={cn("type-label", muted)}>{fact.term}</dt>

@@ -232,7 +232,7 @@ const { admission } = getCurrentEdition();
 const attendBody = [
   admission?.detail,
   admission?.registrationOpens && `Registration opens ${formatLongDate(admission.registrationOpens)}.`,
-  "Join the mailing list to hear when it opens, along with speaker and program news.",
+  "Join the mailing list to hear when registration opens, along with speaker and program news.",
 ]
   .filter(Boolean)
   .join(" ");

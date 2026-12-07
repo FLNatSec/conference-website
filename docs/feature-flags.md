@@ -32,7 +32,7 @@ and removes the redirect.
 | `sponsors` | off | Confirmed sponsors grouped by tier (data: `sponsors` in `content/editions/2027.ts`) on the homepage, `/get-involved`, and `/partners`; the homepage organizers section; the "Partners" coming-soon card. |
 | `sponsorTiers` | off | Sponsorship tiers, prices, benefits, signature sponsorships, and add-ons (data: `content/sponsorship.ts`) on `/get-involved` and `/partners`. **The data is from the Nov 2026 prospectus and is out of date; update it first.** The sponsor section and prospectus download on `/get-involved` always show. |
 | `advisors` | off | Repeats the advisors (data: `content/people.ts`, group `advisor`) on `/get-involved`. They always show on `/team`. |
-| `registration` | off | The "Registration updates" mailing-list benefit and the "Registration" coming-soon card; reserved for the registration link. The registration opening date is always shown (data: `admission` in the edition). |
+| `registration` | off | The "Registration updates" mailing-list benefit and the "Registration" coming-soon card; reserved for the registration link. The registration opening date shows only when `admission.registrationOpens` is set in the edition. |
 | `comingSoon` | **on** | The "Coming soon" note (Speakers, Innovation Expo, Pitch Competition) on the homepage and `/experience` |
 | `statewideVision` | off | The statewide, rotating-host band on the homepage |
 | `anticipatedAttendance` | off | "Approximately 200–300 attendees are anticipated" in the homepage "What is the summit" section |

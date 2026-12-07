@@ -82,7 +82,7 @@ export function formatMonthDay(iso: string): string {
   return `${MONTHS[p.m]} ${p.d}`;
 }
 
-/** "January 11, 2027" */
+/** "March 1, 2027" */
 export function formatLongDate(iso: string): string {
   const p = parts(iso);
   return `${MONTHS[p.m]} ${p.d}, ${p.y}`;
