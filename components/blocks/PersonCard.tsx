@@ -1,12 +1,13 @@
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 import type { Person } from "@/lib/types";
 
 /**
  * A person on /team: square photo and name, linked to their LinkedIn profile.
- * With a mouse or keyboard, a navy panel slides over the photo with their role.
+ * With a mouse or keyboard, a panel slides over the photo with their role.
  * Touch screens have no hover, so the role sits under the name there instead.
  */
-export function PersonCard({ person, sizes }: { person: Person; sizes: string }) {
+export function PersonCard({ person, sizes, tone = "paper" }: { person: Person; sizes: string; tone?: "ink" | "paper" }) {
   const { name, title, headshot, linkedin } = person;
   const initials = name
     .replace(/^Dr\.\s+/, "")
@@ -28,7 +29,13 @@ export function PersonCard({ person, sizes }: { person: Person; sizes: string })
             {initials}
           </span>
         )}
-        <span className="absolute inset-0 flex translate-y-[102%] flex-col justify-end gap-3 bg-ink/92 p-5 text-bone ease-(--ease-precise) group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-safe:transition-transform motion-safe:duration-300 [@media(hover:none)]:hidden">
+        <span
+          className={cn(
+            "absolute inset-0 flex translate-y-[102%] flex-col justify-end gap-3 p-5 text-bone ease-(--ease-precise) group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-safe:transition-transform motion-safe:duration-300 [@media(hover:none)]:hidden",
+            // Blue on navy sections, where a navy panel would disappear into the background.
+            tone === "ink" ? "bg-highlight-700/95" : "bg-ink/92",
+          )}
+        >
           {title && <span className="font-display text-[1.1rem] leading-snug font-medium">{title}</span>}
           {linkedin && (
             <span aria-hidden="true" className="text-sm text-highlight-300">
@@ -39,9 +46,22 @@ export function PersonCard({ person, sizes }: { person: Person; sizes: string })
       </span>
       <span className="mt-4 flex items-start justify-between gap-3">
         <span className="font-display text-[1.1rem] leading-snug font-medium">{name}</span>
-        {linkedin && <LinkedInIcon />}
+        {linkedin && (
+          <LinkedInIcon
+            className={tone === "ink" ? "text-bone/60 group-hover:text-highlight-300" : "text-steel-500 group-hover:text-highlight-700"}
+          />
+        )}
       </span>
-      {title && <span className="mt-1 hidden text-sm leading-snug text-graphite/75 [@media(hover:none)]:block">{title}</span>}
+      {title && (
+        <span
+          className={cn(
+            "mt-1 hidden text-sm leading-snug [@media(hover:none)]:block",
+            tone === "ink" ? "text-bone/75" : "text-graphite/75",
+          )}
+        >
+          {title}
+        </span>
+      )}
     </>
   );
 
@@ -59,12 +79,12 @@ export function PersonCard({ person, sizes }: { person: Person; sizes: string })
   );
 }
 
-function LinkedInIcon() {
+function LinkedInIcon({ className }: { className: string }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
-      className="mt-1 size-4 shrink-0 text-steel-500 transition-colors group-hover:text-highlight-700"
+      className={cn("mt-1 size-4 shrink-0 transition-colors", className)}
       fill="currentColor"
       fillRule="evenodd"
     >

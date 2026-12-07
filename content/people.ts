@@ -115,20 +115,26 @@ export const people: Person[] = [
   },
 ];
 
-/** The /team sections, in page order. A group with no people is left out. */
-export const teamGroups: { group: PersonGroup; title: string; lede: string }[] = [
+/**
+ * The /team sections, in page order. A group with no people is left out.
+ * `tone` is the background: navy ("ink") sets off the pale team headshots; "paper" is the light one.
+ */
+export const teamGroups: { group: PersonGroup; tone: "ink" | "paper"; title: string; lede: string }[] = [
   {
     group: "co-chair",
+    tone: "ink",
     title: "Co-chairs",
     lede: "Leading the summit for the University of Florida National Security Club.",
   },
   {
     group: "team",
+    tone: "ink",
     title: "Planning team",
     lede: "University of Florida students running partnerships, programming, events, and logistics.",
   },
   {
     group: "advisor",
+    tone: "paper",
     title: "Advisors",
     lede: "Leaders who share their experience and help guide the summit.",
   },
