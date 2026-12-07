@@ -64,7 +64,8 @@ export const people: Person[] = [
     linkedin: "https://www.linkedin.com/in/joseph-starr1/",
   },
 
-  // Advisors: photo, name, and LinkedIn only. Order follows the 2027 Sponsorship Prospectus.
+  // Advisors: photo, name, and LinkedIn only. Order follows the 2027 Sponsorship Prospectus,
+  // then later additions.
   {
     id: "bev-seay",
     name: "Bev Seay",
@@ -113,6 +114,13 @@ export const people: Person[] = [
     group: "advisor",
     headshot: "/people/derek-oaks.jpg",
     linkedin: "https://www.linkedin.com/in/colonelderekoaksexecutiveleadershipexpert",
+  },
+  {
+    id: "maria-tranquilli",
+    name: "Maria Tranquilli",
+    group: "advisor",
+    headshot: "/people/maria-tranquilli.jpg",
+    linkedin: "https://www.linkedin.com/in/mariatranquilli/",
   },
 ];
 
