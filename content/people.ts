@@ -2,8 +2,9 @@ import type { Person, PersonGroup } from "@/lib/types";
 
 /**
  * People listed publicly on /team, in display order within each group.
- * Add someone only after they have agreed to be listed. Headshots: public/people/<id>.jpg
- * (square, 600 px or larger). Use only LinkedIn URLs the organizers have supplied.
+ * Add someone only after they have agreed to be listed. Headshots: public/people/<id>.jpg or .webp
+ * (square, 600 px or larger). When replacing one, change its file name, because resized
+ * copies stay cached. Use only LinkedIn URLs the organizers have supplied.
  */
 export const people: Person[] = [
   {
@@ -11,7 +12,7 @@ export const people: Person[] = [
     name: "Landon Amaba",
     title: "Co-Chair, Speaker Outreach",
     group: "team",
-    headshot: "/people/landon-amaba.jpg",
+    headshot: "/people/landon-amaba.webp",
     linkedin: "https://www.linkedin.com/in/landonamaba/",
   },
   {
@@ -19,7 +20,7 @@ export const people: Person[] = [
     name: "Paige Anderson",
     title: "Co-Chair, Speaker Outreach",
     group: "team",
-    headshot: "/people/paige-anderson.jpg",
+    headshot: "/people/paige-anderson.webp",
     linkedin: "https://www.linkedin.com/in/paigeanderson25/",
   },
   {
@@ -27,7 +28,7 @@ export const people: Person[] = [
     name: "Alex Findlay",
     title: "Director of Outreach and Partnerships",
     group: "team",
-    headshot: "/people/alex-findlay.jpg",
+    headshot: "/people/alex-findlay.webp",
     linkedin: "https://www.linkedin.com/in/alexander-findlay-35616b261",
   },
   {
@@ -35,7 +36,7 @@ export const people: Person[] = [
     name: "Eli Ergas",
     title: "Director of University and Student Relations",
     group: "team",
-    headshot: "/people/eli-ergas.jpg",
+    headshot: "/people/eli-ergas.webp",
     linkedin: "https://www.linkedin.com/in/eli-ergas",
   },
   {
@@ -43,7 +44,7 @@ export const people: Person[] = [
     name: "Carter Amaba",
     title: "Director of Innovation Expo and Pitch Competition",
     group: "team",
-    headshot: "/people/carter-amaba.jpg",
+    headshot: "/people/carter-amaba.webp",
     linkedin: "https://www.linkedin.com/in/carter-amaba",
   },
   {
@@ -51,7 +52,7 @@ export const people: Person[] = [
     name: "Olivia West",
     title: "Director of Special Events",
     group: "team",
-    headshot: "/people/olivia-west.jpg",
+    headshot: "/people/olivia-west.webp",
     linkedin: "https://www.linkedin.com/in/westolivia",
   },
   {
@@ -59,7 +60,7 @@ export const people: Person[] = [
     name: "Joseph Starr",
     title: "Director of Logistics",
     group: "team",
-    headshot: "/people/joseph-starr.jpg",
+    headshot: "/people/joseph-starr.webp",
     linkedin: "https://www.linkedin.com/in/joseph-starr1/",
   },
 
@@ -117,7 +118,7 @@ export const people: Person[] = [
 
 /**
  * The /team sections, in page order. A group with no people is left out.
- * `tone` is the background: navy ("ink") sets off the pale team headshots; "paper" is the light one.
+ * `tone` is the background: "ink" is navy, "paper" is light.
  */
 export const teamGroups: { group: PersonGroup; tone: "ink" | "paper"; title: string; lede: string }[] = [
   {
