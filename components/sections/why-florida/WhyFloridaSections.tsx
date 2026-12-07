@@ -11,7 +11,6 @@ import {
   capabilities,
   categoryGroups,
   connectedGroups,
-  ecosystemReviewStatus,
   floridaStats,
   history,
   regions,
@@ -327,12 +326,6 @@ export function FloridaSources() {
               +
             </span>
           </summary>
-          {ecosystemReviewStatus === "draft" && (
-            <p className="mt-6 max-w-[70ch] border-l-2 border-highlight-700 pl-4 text-sm text-graphite/80">
-              Draft for review: this page links official sources for every institution and milestone, and is being
-              fact-checked before publication.
-            </p>
-          )}
           <ul className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {sources.map((s) => (
               <li key={s.url}>

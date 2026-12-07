@@ -7,7 +7,6 @@ import type { Capability, EcosystemNode, FloridaRegion, FloridaStat, HistoryEra,
  * Keep it that way: add a statistic, company, or claim only with a source, and
  * prefer official sites (.mil, .gov, the organization itself).
  */
-export const ecosystemReviewStatus: "draft" | "verified" = "draft";
 
 /** Display order and labels for node categories. */
 export const categoryOrder: NodeCategory[] = ["military", "space", "industry", "research", "innovation", "ports"];
