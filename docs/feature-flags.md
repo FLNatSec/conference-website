@@ -21,7 +21,7 @@ and removes the redirect.
 | `programPage` | `/program` | `/experience` | The detailed program, session by session (data: `program` in `content/editions/2027-program.ts`), the Thursday workshop grid (data: `workshops` in the same file; 2 rooms by 4 one-hour slots), five lanes of conversation, speakers, suggest a speaker. Also adds a "See the full program" button on `/experience`. |
 | `innovationPage` | `/innovation` | `/experience#innovation` | Innovation Expo and Pitch Competition in detail, with who each is for |
 | `partnersPage` | `/partners` | `/get-involved` | Why partner, sponsorship tiers (with `sponsorTiers`), organizers and sponsors, partnership contact |
-| `aboutPage` | `/about` | `/get-involved` | Mission, summit facts, statewide vision, organizers, people (co-chairs, planning team, advisors; also on `/team`), contact |
+| `aboutPage` | `/about` | `/get-involved` | Mission, summit facts, statewide vision, organizers, people (planning team, advisors; also on `/team`), contact |
 
 ## Sections and details
 

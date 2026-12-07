@@ -330,7 +330,7 @@ export interface Speaker {
   keynote?: boolean;
 }
 
-export type PersonGroup = "co-chair" | "team" | "advisor";
+export type PersonGroup = "team" | "advisor";
 
 export interface Person {
   id: string;

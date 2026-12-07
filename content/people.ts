@@ -10,7 +10,7 @@ export const people: Person[] = [
     id: "landon-amaba",
     name: "Landon Amaba",
     title: "Co-Chair, Speaker Outreach",
-    group: "co-chair",
+    group: "team",
     headshot: "/people/landon-amaba.jpg",
     linkedin: "https://www.linkedin.com/in/landonamaba/",
   },
@@ -18,7 +18,7 @@ export const people: Person[] = [
     id: "paige-anderson",
     name: "Paige Anderson",
     title: "Co-Chair, Speaker Outreach",
-    group: "co-chair",
+    group: "team",
     headshot: "/people/paige-anderson.jpg",
     linkedin: "https://www.linkedin.com/in/paigeanderson25/",
   },
@@ -121,16 +121,10 @@ export const people: Person[] = [
  */
 export const teamGroups: { group: PersonGroup; tone: "ink" | "paper"; title: string; lede: string }[] = [
   {
-    group: "co-chair",
-    tone: "ink",
-    title: "Co-chairs",
-    lede: "Leading the summit for the University of Florida National Security Club.",
-  },
-  {
     group: "team",
     tone: "ink",
     title: "Planning team",
-    lede: "University of Florida students running partnerships, programming, events, and logistics.",
+    lede: "The University of Florida students leading the summit, from speakers and partnerships to events and logistics.",
   },
   {
     group: "advisor",

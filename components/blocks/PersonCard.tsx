@@ -31,12 +31,12 @@ export function PersonCard({ person, sizes, tone = "paper" }: { person: Person; 
         )}
         <span
           className={cn(
-            "absolute inset-0 flex translate-y-[102%] flex-col justify-end gap-3 p-5 text-bone ease-(--ease-precise) group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-safe:transition-transform motion-safe:duration-300 [@media(hover:none)]:hidden",
+            "absolute inset-0 flex translate-y-[102%] flex-col justify-end gap-3 p-4 text-bone ease-(--ease-precise) group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-safe:transition-transform motion-safe:duration-300 [@media(hover:none)]:hidden",
             // Blue on navy sections, where a navy panel would disappear into the background.
             tone === "ink" ? "bg-highlight-700/95" : "bg-ink/92",
           )}
         >
-          {title && <span className="font-display text-[1.1rem] leading-snug font-medium">{title}</span>}
+          {title && <span className="font-display text-[1.02rem] leading-snug font-medium">{title}</span>}
           {linkedin && (
             <span aria-hidden="true" className="text-sm text-highlight-300">
               LinkedIn ↗

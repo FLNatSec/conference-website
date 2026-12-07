@@ -28,52 +28,42 @@ export default function TeamPage() {
         lede="The summit is organized by students at the University of Florida, with guidance from advisors across government, industry, and academia."
       />
 
-      {groups.map(({ group, tone, title, lede, members }, i) => {
-        const advisors = group === "advisor";
-        // Neighbors on the same background read as one section: no double padding between them.
-        const joined = groups[i - 1]?.tone === tone;
-        return (
-          <Section key={group} tone={tone === "ink" ? "ink-2" : "paper"} spacing="compact" className={cn(joined && "pt-0 md:pt-0")}>
-            <Container>
-              <Reveal>
-                <div
-                  className={cn(
-                    "grid gap-10 border-t pt-8 lg:grid-cols-12 lg:gap-8",
-                    tone === "ink" ? "border-bone/15" : "border-graphite/20",
-                  )}
-                >
-                  <div className="lg:col-span-4">
-                    <h2 className="font-display text-[1.9rem] leading-tight font-medium tracking-[-0.02em]">{title}</h2>
-                    <p
-                      className={cn(
-                        "mt-4 max-w-[36ch] text-[1.02rem] leading-relaxed",
-                        tone === "ink" ? "text-bone/75" : "text-graphite/80",
-                      )}
-                    >
-                      {lede}
-                    </p>
-                  </div>
-                  <ul
+      {groups.map(({ group, tone, title, lede, members }) => (
+        <Section key={group} tone={tone === "ink" ? "ink-2" : "paper"} spacing="compact">
+          <Container>
+            <Reveal>
+              <div
+                className={cn(
+                  "grid gap-10 border-t pt-8 lg:grid-cols-12 lg:gap-8",
+                  tone === "ink" ? "border-bone/15" : "border-graphite/20",
+                )}
+              >
+                <div className="lg:col-span-4">
+                  <h2 className="font-display text-[1.9rem] leading-tight font-medium tracking-[-0.02em]">{title}</h2>
+                  <p
                     className={cn(
-                      "grid grid-cols-2 gap-x-5 gap-y-10 md:gap-x-6 lg:col-span-8",
-                      advisors ? "sm:grid-cols-3 md:grid-cols-4" : "md:grid-cols-3",
+                      "mt-4 max-w-[36ch] text-[1.02rem] leading-relaxed",
+                      tone === "ink" ? "text-bone/75" : "text-graphite/80",
                     )}
                   >
-                    {members.map((person) => (
-                      <PersonCard
-                        key={person.id}
-                        person={person}
-                        tone={tone}
-                        sizes={advisors ? "(min-width: 768px) 220px, 50vw" : "(min-width: 768px) 300px, 50vw"}
-                      />
-                    ))}
-                  </ul>
+                    {lede}
+                  </p>
                 </div>
-              </Reveal>
-            </Container>
-          </Section>
-        );
-      })}
+                <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 md:grid-cols-4 md:gap-x-6 lg:col-span-8">
+                  {members.map((person) => (
+                    <PersonCard
+                      key={person.id}
+                      person={person}
+                      tone={tone}
+                      sizes="(min-width: 768px) 220px, 50vw"
+                    />
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </Container>
+        </Section>
+      ))}
 
       <CtaBand />
     </>

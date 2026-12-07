@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: `${site.name}: a student-led summit. Mission, format, statewide vision, organizers, and contact.`,
 };
 
-const groupTitles = { "co-chair": "Co-chairs", team: "Planning team", advisor: "Advisors" } as const;
+const groupTitles = { team: "Planning team", advisor: "Advisors" } as const;
 
 export default function AboutPage() {
   // Hidden while the flag is off (next.config.ts also redirects this URL). See docs/feature-flags.md.
