@@ -12,9 +12,10 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { program, workshops } from "@/content/editions/2027-program";
 import { inquiryHref } from "@/content/site";
 import { features } from "@/content/features";
-import { formatMonthDay, formatTime, formatWeekday, getCurrentEdition } from "@/lib/content";
+import { formatMonthDay, formatTime, formatWeekday } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Program",
@@ -25,7 +26,6 @@ export const metadata: Metadata = {
 export default function ProgramPage() {
   // Hidden while the flag is off (next.config.ts also redirects this URL). See docs/feature-flags.md.
   if (!features.programPage) notFound();
-  const edition = getCurrentEdition();
   return (
     <>
       <PageHero
@@ -36,18 +36,18 @@ export default function ProgramPage() {
 
       <Section tone="ink-2">
         <Container>
-          <Reveal>{edition.program?.length ? <ProgramSchedule /> : <FormatDays />}</Reveal>
+          <Reveal>{program.length ? <ProgramSchedule /> : <FormatDays />}</Reveal>
         </Container>
       </Section>
 
-      {edition.workshops && (
+      {workshops.slots.length > 0 && (
         <Section tone="ink" id="workshops" className="scroll-mt-16">
           <Container>
             <Reveal>
               <SectionHeader
-                label={`${formatWeekday(edition.workshops.date)}, ${formatMonthDay(edition.workshops.date)}`}
+                label={`${formatWeekday(workshops.date)}, ${formatMonthDay(workshops.date)}`}
                 heading="Workshops."
-                lede={`${edition.workshops.rooms.length * edition.workshops.slots.length} one-hour workshops across ${edition.workshops.rooms.length} rooms, from ${formatTime(edition.workshops.slots[0].start)} to ${formatTime(edition.workshops.slots.at(-1)!.end)}. Pick one each hour.`}
+                lede={`${workshops.rooms.length * workshops.slots.length} one-hour workshops across ${workshops.rooms.length} rooms, from ${formatTime(workshops.slots[0].start)} to ${formatTime(workshops.slots.at(-1)!.end)}. Pick one each hour.`}
               />
             </Reveal>
             <div className="mt-12 md:mt-16">

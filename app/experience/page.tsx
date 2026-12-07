@@ -20,7 +20,7 @@ import { formatEditionDates, getCurrentEdition } from "@/lib/content";
 export const metadata: Metadata = {
   title: "The Experience",
   description:
-    "Two days in Gainesville: workshops and a VIP dinner, then expert conversations, the National Security Innovation Expo, and an evening reception. Free and open to all. Final speakers, sessions, and times will be announced as they are confirmed.",
+    "Two days in Gainesville: workshops and a VIP dinner, then expert conversations, the National Security Innovation Expo, a pitch competition, and an evening reception. Free and open to all. Final speakers, sessions, and times will be announced as they are confirmed.",
 };
 
 export default function ExperiencePage() {

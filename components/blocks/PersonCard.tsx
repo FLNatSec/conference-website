@@ -1,39 +1,74 @@
 import Image from "next/image";
 import type { Person } from "@/lib/types";
 
-/** A team member: 4:5 headshot (initials until one exists), name, title, affiliation. Omit `person` for an open seat. */
-export function PersonCard({ person }: { person?: Person }) {
-  const initials = person?.name
+/**
+ * A person on /team: square photo and name, linked to their LinkedIn profile.
+ * With a mouse or keyboard, a navy panel slides over the photo with their role.
+ * Touch screens have no hover, so the role sits under the name there instead.
+ */
+export function PersonCard({ person, sizes }: { person: Person; sizes: string }) {
+  const { name, title, headshot, linkedin } = person;
+  const initials = name
+    .replace(/^Dr\.\s+/, "")
     .split(/\s+/)
     .map((part) => part[0])
     .slice(0, 2)
     .join("");
 
-  return (
-    <li>
-      <div className="relative aspect-[4/5] overflow-hidden bg-paper-2">
-        {person?.headshot ? (
-          <Image src={person.headshot} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+  const card = (
+    <>
+      <span className="relative block aspect-square overflow-hidden bg-paper-2">
+        {headshot ? (
+          <Image src={headshot} alt="" fill sizes={sizes} className="object-cover" />
         ) : (
           <span
             aria-hidden="true"
             className="absolute inset-0 flex items-center justify-center font-display text-display-m font-medium text-steel-500"
           >
-            {initials ?? ""}
+            {initials}
           </span>
         )}
-      </div>
-      <div className="mt-4 border-t border-graphite/20 pt-4">
-        {person ? (
-          <>
-            <p className="font-display text-[1.15rem] font-medium">{person.name}</p>
-            <p className="mt-1 text-sm text-graphite/80">{person.title}</p>
-            <p className="text-sm text-graphite/70">{person.affiliation}</p>
-          </>
-        ) : (
-          <p className="font-display text-[1.15rem] font-medium text-graphite/65">To be announced</p>
-        )}
-      </div>
+        <span className="absolute inset-0 flex translate-y-[102%] flex-col justify-end gap-3 bg-ink/92 p-5 text-bone ease-(--ease-precise) group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-safe:transition-transform motion-safe:duration-300 [@media(hover:none)]:hidden">
+          {title && <span className="font-display text-[1.1rem] leading-snug font-medium">{title}</span>}
+          {linkedin && (
+            <span aria-hidden="true" className="text-sm text-highlight-300">
+              LinkedIn ↗
+            </span>
+          )}
+        </span>
+      </span>
+      <span className="mt-4 flex items-start justify-between gap-3">
+        <span className="font-display text-[1.1rem] leading-snug font-medium">{name}</span>
+        {linkedin && <LinkedInIcon />}
+      </span>
+      {title && <span className="mt-1 hidden text-sm leading-snug text-graphite/75 [@media(hover:none)]:block">{title}</span>}
+    </>
+  );
+
+  return (
+    <li>
+      {linkedin ? (
+        <a href={linkedin} target="_blank" rel="noopener noreferrer" className="group block">
+          {card}
+          <span className="sr-only">LinkedIn profile (opens in a new tab)</span>
+        </a>
+      ) : (
+        <div className="group">{card}</div>
+      )}
     </li>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      className="mt-1 size-4 shrink-0 text-steel-500 transition-colors group-hover:text-highlight-700"
+      fill="currentColor"
+      fillRule="evenodd"
+    >
+      <path d="M2 1h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Zm1.2 5.3v6.4h2V6.3h-2Zm1-3.1a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm2.3 3.1v6.4h2V9.4c0-.9.3-1.5 1.1-1.5s1.1.6 1.1 1.5v3.3h2V9c0-1.9-.9-2.8-2.4-2.8-.9 0-1.5.4-1.8.9v-.8h-2Z" />
+    </svg>
   );
 }

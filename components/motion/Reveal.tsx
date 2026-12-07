@@ -20,8 +20,9 @@ export function Reveal({ children, ...props }: ComponentPropsWithoutRef<"div">) 
 
     setState("pending");
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
+      (entries) => {
+        // On a busy page several entries can arrive at once; any of them may be the one in view.
+        if (entries.some((entry) => entry.isIntersecting)) {
           setState("shown");
           observer.disconnect();
         }

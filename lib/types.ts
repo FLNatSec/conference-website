@@ -115,6 +115,8 @@ export interface EditionOrgRole {
    * is not yet confirmed — the organization is hidden from public surfaces.
    */
   roleLabel: string | null;
+  /** Also list the organization in the site footer (kept short; everyone shows on /get-involved). */
+  footer?: boolean;
 }
 
 /* ---------- Editions ---------- */
@@ -241,10 +243,6 @@ export interface Edition {
   coordinates: LonLat;
   venue?: Venue;
   admission?: Admission;
-  /** Detailed program with sessions (and times, once set). Shown only on /program. */
-  program?: ProgramDay[];
-  /** Thursday workshops by room and time slot. Shown only on /program. */
-  workshops?: WorkshopBlock;
   /** Confirmed sponsors. Add one only after the sponsorship is confirmed. */
   sponsors?: EditionSponsor[];
   /** Preliminary, high-level format. Editable; never presented as a final agenda. */
@@ -332,16 +330,19 @@ export interface Speaker {
   keynote?: boolean;
 }
 
-export type PersonGroup = "organizer" | "team" | "advisor";
+export type PersonGroup = "co-chair" | "team" | "advisor";
 
 export interface Person {
   id: string;
   name: string;
-  title: string;
-  affiliation: string;
+  /** Role on the summit team. Advisors are listed without one. */
+  title?: string;
+  affiliation?: string;
   group: PersonGroup;
-  /** Path under public/, e.g. "/people/jane-doe.jpg" (4:5). Initials show without one. */
+  /** Path under public/, e.g. "/people/jane-doe.jpg" (square). Initials show without one. */
   headshot?: string;
+  /** Full profile URL, supplied by the organizers. The card links to it. */
+  linkedin?: string;
 }
 
 /* ---------- Why Florida ---------- */

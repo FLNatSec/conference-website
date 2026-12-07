@@ -2,31 +2,18 @@ import Image from "next/image";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
-interface SummitLogoProps {
-  /** Width classes; defaults to the page-hero size. */
-  className?: string;
-  /** Rendered width for the image srcset; defaults to the page-hero size. */
-  sizes?: string;
-  /** Empty alt when a nearby label already names the summit (e.g. the header wordmark). */
-  decorative?: boolean;
-}
-
 /**
- * The full summit emblem (organizer-provided, public/brand/summit-logo.png).
- * This is the dark-background version, with its flat background removed so it sits on ink.
+ * The full summit emblem (organizer-provided, public/brand/summit-logo.png), for navy surfaces.
+ * Keep it small: it appears only in the footer (organizer preference).
  */
-export function SummitLogo({
-  className = "w-76 md:w-96 lg:w-128",
-  sizes = "(min-width: 1024px) 512px, (min-width: 768px) 384px, 304px",
-  decorative = false,
-}: SummitLogoProps) {
+export function SummitLogo({ className = "w-40" }: { className?: string }) {
   return (
     <Image
       src="/brand/summit-logo.png"
-      alt={decorative ? "" : `${site.name} logo`}
+      alt={`${site.name} logo`}
       width={1100}
       height={860}
-      sizes={sizes}
+      sizes="160px"
       className={cn("h-auto max-w-full shrink-0", className)}
     />
   );

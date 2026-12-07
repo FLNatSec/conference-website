@@ -1,6 +1,7 @@
 import { TextLink } from "@/components/ui/TextLink";
+import { program } from "@/content/editions/2027-program";
 import { features } from "@/content/features";
-import { formatMonthDay, formatTimeRange, formatWeekday, getCurrentEdition, getSpeaker } from "@/lib/content";
+import { formatMonthDay, formatTimeRange, formatWeekday, getSpeaker } from "@/lib/content";
 import type { ProgramSession, SessionKind } from "@/lib/types";
 
 const kindLabels: Record<SessionKind, string> = {
@@ -53,18 +54,16 @@ function Session({ session }: { session: ProgramSession }) {
 }
 
 /**
- * The detailed program from edition.program: each day's sessions, with times,
+ * The detailed program from content/editions/2027-program.ts: each day's sessions, with times,
  * rooms, and speakers as they are added to the data. For navy surfaces.
  * Used on /program only (hidden while features.programPage is off).
  */
 export function ProgramSchedule() {
-  const edition = getCurrentEdition();
-  const days = edition.program ?? [];
-  if (days.length === 0) return null;
+  if (program.length === 0) return null;
 
   return (
     <div className="flex flex-col gap-16 md:gap-20">
-      {days.map((day) => (
+      {program.map((day) => (
         <section key={day.date} aria-labelledby={`day-${day.date}`}>
           <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
             <h3

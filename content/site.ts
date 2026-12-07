@@ -4,6 +4,9 @@ import type { NavItem, SiteConfig, SocialPlatform } from "@/lib/types";
 
 const email = "flnatsecsummit@gmail.com";
 
+/** The sponsor section (components/blocks/SponsorSection.tsx). Every "sponsor" link goes here. */
+export const sponsorHref = "/get-involved#sponsor";
+
 /**
  * Every navigable page, in menu order. Pages switched off in content/features.ts
  * drop out of the header, mobile menu, footer, and sitemap automatically.
@@ -12,6 +15,7 @@ const allNav: NavItem[] = [
   { label: "Why Florida", href: "/why-florida" },
   { label: "The Experience", href: "/experience" },
   { label: "Get Involved", href: "/get-involved" },
+  { label: "Sponsor", href: sponsorHref },
   { label: "Team", href: "/team" },
   // Hidden pages (see docs/feature-flags.md)
   { label: "Program", href: "/program" },
@@ -33,7 +37,7 @@ export const site = {
 
   ctas: {
     primary: { label: "Join the mailing list", href: "#join" },
-    secondary: { label: "Get involved", href: "/get-involved" },
+    secondary: { label: "Become a sponsor", href: sponsorHref },
   },
 
   contact: { email },
@@ -54,7 +58,7 @@ export const site = {
       "Speaker announcements",
       ...(features.registration ? ["Registration updates"] : []),
       "Program news",
-      "Innovation Expo details",
+      "Innovation expo and pitch competition details",
       "Ways to get involved",
     ],
   },
@@ -75,7 +79,7 @@ export const site = {
     {
       id: "pitch-competition",
       title: "Pitch Competition",
-      body: "A pitch competition is being planned and is not yet confirmed. Details will be shared with the mailing list.",
+      body: "Format, eligibility, and timelines for the competition will be shared with the mailing list.",
       show: true,
     },
     {

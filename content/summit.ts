@@ -1,4 +1,4 @@
-import { inquiryHref } from "@/content/site";
+import { inquiryHref, sponsorHref } from "@/content/site";
 import { formatLongDate, getCurrentEdition } from "@/lib/content";
 import type { Audience, ExperienceElement, Lane, Pillar, ProposedSession, WayToGetInvolved } from "@/lib/types";
 
@@ -10,9 +10,9 @@ import type { Audience, ExperienceElement, Lane, Pillar, ProposedSession, WayToG
 export const mission =
   "To connect Florida’s national security ecosystem with leaders, organizations, and ideas from across the country, aligning capabilities with national priorities, fostering collaboration, and inspiring the next generation of national security leaders.";
 
-/** One sentence under the hero title: what the summit is and who is coming together. */
+/** One sentence under the hero title: who is coming together. */
 export const heroSummary =
-  "Two days of keynotes, panels, workshops, and an innovation expo at the University of Florida, bringing together students and leaders from government, the military, industry, investment, and academia.";
+  "Bringing together students and leaders from government, the military, industry, investment, and academia across Florida and the nation to foster collaboration and inspire the next generation.";
 
 /** Homepage "What is the summit". The mission appears here as the two-part `dualMission`. */
 export const about = {
@@ -21,7 +21,6 @@ export const about = {
   body: "Organized by the University of Florida National Security Club, the inaugural Florida National Security Summit brings together students and established leaders to explore national security challenges, build partnerships, and create opportunities for the next generation. Rooted in Florida’s strategic capabilities, the Summit connects the state’s growing national security ecosystem with expertise and ideas from across the country.",
   /** Shown only when features.anticipatedAttendance is on. */
   attendance: "Approximately 200–300 attendees are anticipated.",
-  /** Shown only when features.statewideVision is on. */
   vision:
     "Grow into an annual, statewide conference that rotates among Florida’s universities and draws leading voices from across the national security community.",
   dualMission: [
@@ -160,8 +159,7 @@ export const experience: { heading: string; lede: string; status: string; elemen
     {
       id: "pitch",
       title: "Pitch Competition",
-      status: "To be confirmed",
-      body: "A proposed competition for students and early-stage ventures tackling national security challenges, judged by leaders from government, industry, and investment.",
+      body: "A competition for students and early-stage ventures tackling national security challenges, judged by leaders from government, industry, and investment.",
     },
     {
       id: "networking",
@@ -241,20 +239,20 @@ const attendBody = [
 
 export const waysToGetInvolved: WayToGetInvolved[] = [
   {
+    title: "Sponsor or partner",
+    body: "Support the inaugural summit and connect with students, researchers, and leaders across sectors.",
+    href: sponsorHref,
+    action: "Become a sponsor",
+  },
+  {
     title: "Speak or join as a guest",
     body: "Share your perspective in a keynote, panel, or fireside conversation, or join us as a featured guest.",
     href: inquiryHref("Speaking or attending as a guest"),
     action: "Get in touch",
   },
   {
-    title: "Sponsor or partner",
-    body: "Support the inaugural summit and connect with students, researchers, and leaders across sectors.",
-    href: inquiryHref("Sponsorship or partnership inquiry"),
-    action: "Start a conversation",
-  },
-  {
     title: "Exhibit or support innovation",
-    body: "Show research, prototypes, or a startup at the Innovation Expo, or tell us you’d like to take part in the proposed pitch competition.",
+    body: "Show research, prototypes, or a startup at the Innovation Expo, or help support the proposed pitch competition.",
     href: inquiryHref("Innovation Expo / Pitch Competition interest"),
     action: "Express interest",
   },

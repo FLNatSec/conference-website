@@ -56,12 +56,8 @@ export function AboutSection() {
                     </li>
                   ))}
                 </ul>
-                {features.statewideVision && (
-                  <>
-                    <p className="type-label mt-6 text-graphite/70">Our vision</p>
-                    <p className="mt-4 border-t border-graphite/20 pt-5 text-[1rem] leading-relaxed text-graphite/80">{about.vision}</p>
-                  </>
-                )}
+                <p className="type-label mt-6 text-graphite/70">Our vision</p>
+                <p className="mt-4 border-t border-graphite/20 pt-5 text-[1rem] leading-relaxed text-graphite/80">{about.vision}</p>
               </div>
             </div>
           </div>

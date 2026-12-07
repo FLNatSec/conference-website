@@ -1,9 +1,31 @@
-import type { SignatureOption, SponsorBenefit, SponsorTier } from "@/lib/types";
+import type { Pillar, SignatureOption, SponsorBenefit, SponsorTier } from "@/lib/types";
+
+/**
+ * The sponsor section on /get-involved, from the 2027 Sponsorship Prospectus (Dec 2026).
+ * Tier details stay in the PDF. To publish a new version, replace the file at `prospectus`
+ * and check the range, deadline, and reasons below against it.
+ */
+export const sponsorPitch = {
+  heading: "Become a sponsor.",
+  lede: "Help launch the inaugural summit and meet the students and leaders shaping national security in Florida.",
+  prospectus: "/docs/florida-national-security-summit-2027-sponsorship-prospectus.pdf",
+  range: "$1k to $25k",
+  /** ISO date. */
+  commitBy: "2027-03-01",
+  reasons: [
+    { title: "Recruit talent", body: "Meet Florida’s next national security workforce." },
+    { title: "Meet leaders", body: "Connect with government, industry, and academic leaders in one room." },
+    { title: "Join the dinner", body: "Every tier includes seats at Thursday’s VIP dinner with speakers, sponsors, and partners." },
+    {
+      title: "Build a network",
+      body: "Help launch the Florida National Security Student Coalition, a statewide student working group.",
+    },
+  ] satisfies Pillar[],
+};
 
 /*
- * Sponsorship tiers, from the 2027 Sponsorship Prospectus (Nov 2026).
- * Hidden while features.sponsorTiers is off. Keep this file in step with the prospectus:
- * prices, benefits, and which signature options are still available.
+ * OUT OF DATE: everything below comes from the Nov 2026 prospectus. The Dec 2026 version changed
+ * prices and benefits. Update it from the PDF before turning features.sponsorTiers on.
  */
 
 export const sponsorship = {

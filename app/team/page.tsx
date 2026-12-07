@@ -2,54 +2,63 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/blocks/CtaBand";
 import { PageHero } from "@/components/blocks/PageHero";
 import { PersonCard } from "@/components/blocks/PersonCard";
-import { SectionHeader } from "@/components/blocks/SectionHeader";
-import { SummitLogo } from "@/components/brand/SummitLogo";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { people, teamGroups } from "@/content/people";
+import { teamGroups } from "@/content/people";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
+import { getPeople } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Team",
   description: `The students and advisors behind the ${site.name}.`,
 };
 
-/** Columns at desktop width, by seat count: 3 → one row, 6 → two rows of three, 4 → one row. */
-const columns = (seats: number) => (seats % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3");
-
 export default function TeamPage() {
+  const groups = teamGroups
+    .map((g) => ({ ...g, members: getPeople(g.group) }))
+    .filter((g) => g.members.length > 0);
+
   return (
     <>
       <PageHero
-        aside={<SummitLogo />}
         label="Team"
-        title="The team"
-        lede="The summit is organized by students at the University of Florida National Security Club, with guidance from faculty and professional advisors."
+        title="Meet the team"
+        lede="The summit is organized by students at the University of Florida, with guidance from advisors across government, industry, and academia."
       />
 
-      {teamGroups.map(({ group, title, lede, seats }) => {
-        const members = people.filter((p) => p.group === group);
-        const open = Math.max(seats - members.length, 0);
-        return (
-          <Section key={group} tone="paper" spacing="compact">
-            <Container>
-              <Reveal>
-                <SectionHeader tone="paper" label={title} heading={title} lede={lede} />
-                <ul className={cn("mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 md:mt-14", columns(seats))}>
-                  {members.map((m) => (
-                    <PersonCard key={m.id} person={m} />
-                  ))}
-                  {Array.from({ length: open }, (_, i) => (
-                    <PersonCard key={`open-${i}`} />
-                  ))}
-                </ul>
+      <Section tone="paper" spacing="compact">
+        <Container className="flex flex-col gap-20 md:gap-28">
+          {groups.map(({ group, title, lede, members }) => {
+            const advisors = group === "advisor";
+            return (
+              <Reveal key={group}>
+                <div className="grid gap-10 border-t border-graphite/20 pt-8 lg:grid-cols-12 lg:gap-8">
+                  <div className="lg:col-span-4">
+                    <h2 className="font-display text-[1.9rem] leading-tight font-medium tracking-[-0.02em]">{title}</h2>
+                    <p className="mt-4 max-w-[36ch] text-[1.02rem] leading-relaxed text-graphite/80">{lede}</p>
+                  </div>
+                  <ul
+                    className={cn(
+                      "grid grid-cols-2 gap-x-5 gap-y-10 md:gap-x-6 lg:col-span-8",
+                      advisors ? "sm:grid-cols-3 md:grid-cols-4" : "md:grid-cols-3",
+                    )}
+                  >
+                    {members.map((person) => (
+                      <PersonCard
+                        key={person.id}
+                        person={person}
+                        sizes={advisors ? "(min-width: 768px) 220px, 50vw" : "(min-width: 768px) 300px, 50vw"}
+                      />
+                    ))}
+                  </ul>
+                </div>
               </Reveal>
-            </Container>
-          </Section>
-        );
-      })}
+            );
+          })}
+        </Container>
+      </Section>
 
       <CtaBand />
     </>

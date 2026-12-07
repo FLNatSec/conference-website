@@ -24,6 +24,16 @@ export const organizations = [
     name: "UF IEEE",
     kind: "student-org",
   },
+  { id: "ieee-university-partner-program", name: "IEEE University Partner Program", kind: "nonprofit" },
+  { id: "nspe", name: "National Society of Professional Engineers", shortName: "NSPE", kind: "nonprofit" },
+  { id: "common-mission-project", name: "Common Mission Project", shortName: "CMP", kind: "nonprofit" },
+  { id: "ucf", name: "University of Central Florida", shortName: "UCF", kind: "university" },
+  { id: "fsu", name: "Florida State University", shortName: "FSU", kind: "university" },
+  { id: "fiu", name: "Florida International University", shortName: "FIU", kind: "university" },
+  { id: "usf", name: "University of South Florida", shortName: "USF", kind: "university" },
+  { id: "uc-berkeley", name: "UC Berkeley", kind: "university" },
+  { id: "georgetown", name: "Georgetown University", kind: "university" },
+  { id: "purdue", name: "Purdue University", kind: "university" },
 ] as const satisfies readonly Organization[];
 
 export type OrganizationId = (typeof organizations)[number]["id"];

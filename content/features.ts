@@ -8,7 +8,7 @@
  */
 export const features = {
   /* Pages. Off = removed from nav/sitemap, and the URL redirects to `fallback` below. */
-  programPage: true,
+  programPage: false,
   innovationPage: false,
   partnersPage: false,
   aboutPage: false,
@@ -22,13 +22,13 @@ export const features = {
   sponsors: false,
   /** Sponsorship tiers, prices, and benefits (content/sponsorship.ts) on /get-involved and /partners. */
   sponsorTiers: false,
-  /** Advisors (content/people.ts) under "Who's behind the summit" on /get-involved. */
+  /** Repeats the advisors (content/people.ts) on /get-involved. They always show on /team. */
   advisors: false,
   /** "Registration updates" mailing-list benefit, the "Registration" coming-soon card, and future ticketing. */
   registration: false,
   /** The "Coming soon" note: speakers, innovation expo, pitch competition. */
   comingSoon: true,
-  /** The statewide, rotating-host vision: the homepage band, "Our vision", and the line on /get-involved. */
+  /** The statewide, rotating-host vision band on the homepage. */
   statewideVision: false,
   /** "Approximately 200–300 attendees". */
   anticipatedAttendance: false,

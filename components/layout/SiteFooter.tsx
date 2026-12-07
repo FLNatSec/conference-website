@@ -1,20 +1,21 @@
 import Link from "next/link";
-import { Wordmark } from "@/components/brand/Wordmark";
+import { SummitLogo } from "@/components/brand/SummitLogo";
 import { Container } from "@/components/ui/Container";
 import { site, socialLinks } from "@/content/site";
+import { sponsorPitch } from "@/content/sponsorship";
 import { formatEditionDates, formatLocation, getCurrentEdition, getOrgGroups } from "@/lib/content";
 
-/** Footer. Organizer groups render only roles whose public wording is confirmed. */
+/** Footer. Lists only organizations marked `footer` in the edition; everyone is on /get-involved. */
 export function SiteFooter() {
   const edition = getCurrentEdition();
-  const groups = getOrgGroups(edition);
+  const groups = getOrgGroups(edition, { footerOnly: true });
   const linkClass = "text-[0.95rem] text-bone/75 transition-colors hover:text-bone";
 
   return (
     <footer className="bg-ink text-bone">
       <Container className="grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-4">
-          <Wordmark variant="stacked" />
+          <SummitLogo />
           <p className="mt-6 max-w-[34ch] text-[0.95rem] leading-relaxed text-bone/70">
             A student-led summit connecting Florida’s national-security ecosystem with leaders from across the country.
           </p>
@@ -33,6 +34,9 @@ export function SiteFooter() {
               </ul>
             </div>
           ))}
+          <Link href="/get-involved#involved" className={linkClass}>
+            See who’s involved <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         <nav aria-label="Footer" className="md:col-span-2">
@@ -66,6 +70,11 @@ export function SiteFooter() {
             <li>
               <a href={site.mailingList.href} className={linkClass}>
                 {site.ctas.primary.label}
+              </a>
+            </li>
+            <li>
+              <a href={sponsorPitch.prospectus} download className={linkClass}>
+                Sponsorship prospectus
               </a>
             </li>
           </ul>

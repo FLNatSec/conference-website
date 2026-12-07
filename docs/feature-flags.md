@@ -18,10 +18,10 @@ and removes the redirect.
 
 | Flag | Page | While off, redirects to | What's on it |
 |---|---|---|---|
-| `programPage` | `/program` | `/experience` | The detailed program, session by session (data: `program` in `content/editions/2027.ts`), the Thursday workshop grid (data: `workshops` in the edition; 2 rooms by 4 one-hour slots), five lanes of conversation, speakers, suggest a speaker. Also adds a "See the full program" button on `/experience`. |
+| `programPage` | `/program` | `/experience` | The detailed program, session by session (data: `program` in `content/editions/2027-program.ts`), the Thursday workshop grid (data: `workshops` in the same file; 2 rooms by 4 one-hour slots), five lanes of conversation, speakers, suggest a speaker. Also adds a "See the full program" button on `/experience`. |
 | `innovationPage` | `/innovation` | `/experience#innovation` | Innovation Expo and Pitch Competition in detail, with who each is for |
 | `partnersPage` | `/partners` | `/get-involved` | Why partner, sponsorship tiers (with `sponsorTiers`), organizers and sponsors, partnership contact |
-| `aboutPage` | `/about` | `/get-involved` | Mission, summit facts, statewide vision, organizers, people (lead organizers, planning team, advisors — also on `/team`), contact |
+| `aboutPage` | `/about` | `/get-involved` | Mission, summit facts, statewide vision, organizers, people (co-chairs, planning team, advisors; also on `/team`), contact |
 
 ## Sections and details
 
@@ -30,11 +30,11 @@ and removes the redirect.
 | `detailedProgram` | off | Homepage program preview and, on `/experience`, the proposed sessions (data: `proposedSessions` in `content/summit.ts`). The two-day outline on `/experience` is always shown (data: `format` in `content/editions/2027.ts`). |
 | `speakers` | off | Confirmed speakers (data: `content/speakers.ts`): the speaker grid on `/experience` and `/program`, and speaker names on program sessions. Replaces the "Speakers" coming-soon card. Nothing shows while the list is empty. |
 | `sponsors` | off | Confirmed sponsors grouped by tier (data: `sponsors` in `content/editions/2027.ts`) on the homepage, `/get-involved`, and `/partners`; the homepage organizers section; the "Partners" coming-soon card. |
-| `sponsorTiers` | off | Sponsorship tiers, prices, benefits, signature sponsorships, and add-ons (data: `content/sponsorship.ts`, from the sponsorship prospectus) on `/get-involved` and `/partners`. |
-| `advisors` | off | Advisors (data: `content/people.ts`, group `advisor`) under "Who's behind the summit" on `/get-involved`. Nothing shows while the list is empty. |
+| `sponsorTiers` | off | Sponsorship tiers, prices, benefits, signature sponsorships, and add-ons (data: `content/sponsorship.ts`) on `/get-involved` and `/partners`. **The data is from the Nov 2026 prospectus and is out of date; update it first.** The sponsor section and prospectus download on `/get-involved` always show. |
+| `advisors` | off | Repeats the advisors (data: `content/people.ts`, group `advisor`) on `/get-involved`. They always show on `/team`. |
 | `registration` | off | The "Registration updates" mailing-list benefit and the "Registration" coming-soon card; reserved for the registration link. The registration opening date is always shown (data: `admission` in the edition). |
 | `comingSoon` | **on** | The "Coming soon" note (Speakers, Innovation Expo, Pitch Competition) on the homepage and `/experience` |
-| `statewideVision` | off | The statewide, rotating-host band on the homepage, "Our vision" in the homepage "What is the summit" section, and the rotating-host sentence on `/get-involved` |
+| `statewideVision` | off | The statewide, rotating-host band on the homepage |
 | `anticipatedAttendance` | off | "Approximately 200–300 attendees are anticipated" in the homepage "What is the summit" section |
 
 ## Previewing hidden content

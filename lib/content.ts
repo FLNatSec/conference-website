@@ -29,10 +29,12 @@ export interface OrgGroup {
 /**
  * Organizations grouped by their role label for an edition, in data order.
  * By default, organizations whose public wording is unconfirmed are excluded.
+ * `footerOnly` keeps just the few shown in the site footer.
  */
-export function getOrgGroups(edition: Edition, { includePending = false } = {}): OrgGroup[] {
+export function getOrgGroups(edition: Edition, { includePending = false, footerOnly = false } = {}): OrgGroup[] {
   const groups: OrgGroup[] = [];
-  for (const { orgId, roleLabel } of edition.orgRoles) {
+  for (const { orgId, roleLabel, footer } of edition.orgRoles) {
+    if (footerOnly && !footer) continue;
     if (roleLabel === null && !includePending) continue;
     const group = groups.find((g) => g.roleLabel === roleLabel);
     const org = getOrganization(orgId);

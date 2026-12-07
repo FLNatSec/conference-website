@@ -1,5 +1,6 @@
 import { TextLink } from "@/components/ui/TextLink";
-import { formatTimeRange, getCurrentEdition } from "@/lib/content";
+import { workshops } from "@/content/editions/2027-program";
+import { formatTimeRange } from "@/lib/content";
 import type { Workshop } from "@/lib/types";
 
 function Card({ workshop, room }: { workshop?: Workshop; room: string }) {
@@ -46,14 +47,12 @@ function Card({ workshop, room }: { workshop?: Workshop; room: string }) {
 }
 
 /**
- * Thursday's workshops from edition.workshops: one row per time slot, one column
+ * Thursday's workshops from content/editions/2027-program.ts: one row per time slot, one column
  * per room. A slot with no workshop in the data reads "To be announced".
  * For navy surfaces; used on /program (hidden while features.programPage is off).
  */
 export function WorkshopGrid() {
-  const block = getCurrentEdition().workshops;
-  if (!block) return null;
-  const { rooms, slots, sessions } = block;
+  const { rooms, slots, sessions } = workshops;
   // Columns: time, then one per room (set inline because the room count is data).
   const columns = { "--workshop-cols": `8.5rem repeat(${rooms.length}, minmax(0, 1fr))` } as React.CSSProperties;
   const grid = "grid gap-px md:grid-cols-(--workshop-cols)";
