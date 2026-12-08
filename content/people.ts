@@ -122,6 +122,13 @@ export const people: Person[] = [
     headshot: "/people/maria-tranquilli.jpg",
     linkedin: "https://www.linkedin.com/in/mariatranquilli/",
   },
+  {
+    id: "ben-amaba",
+    name: "Dr. Ben Amaba",
+    group: "advisor",
+    headshot: "/people/ben-amaba.jpg",
+    linkedin: "https://www.linkedin.com/in/benamaba",
+  },
 ];
 
 /**
