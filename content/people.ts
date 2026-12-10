@@ -64,11 +64,12 @@ export const people: Person[] = [
     linkedin: "https://www.linkedin.com/in/joseph-starr1/",
   },
 
-  // Advisors: photo, name, and LinkedIn only. Order follows the 2027 Sponsorship Prospectus,
-  // then later additions.
+  // Advisors: photo, name, and LinkedIn; a title only when the organizers give one.
+  // Order follows the 2027 Sponsorship Prospectus, then later additions.
   {
     id: "bev-seay",
-    name: "Bev Seay",
+    name: "Hon. Beverly Seay",
+    title: "Senior Strategic Advisor",
     group: "advisor",
     headshot: "/people/bev-seay.jpg",
     linkedin: "https://www.linkedin.com/in/beverlyseay",
